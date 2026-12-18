@@ -309,8 +309,18 @@ FUNCTION {n.dashify}
 
 FUNCTION {format.date}
 { year empty$
-    { "" }
-    'year
+    { month empty$
+        { "" }
+        { "there's a month but no year in " cite$ * warning$
+          month
+        }
+      if$
+    }
+    { month empty$
+        'year
+        { month " " * year * }
+      if$
+    }
   if$
 }
 
@@ -1071,61 +1081,6 @@ FUNCTION {editor.organization.sort}
   if$
 }
 
-FUNCTION {sort.format.month}
-{ month empty$
-    { "00" }
-    { month "1" = month "01" = month "jan" = month "Jan" = month "January" = or or or or
-        { "01" }
-        { month "2" = month "02" = month "feb" = month "Feb" = month "February" = or or or or
-            { "02" }
-            { month "3" = month "03" = month "mar" = month "Mar" = month "March" = or or or or
-                { "03" }
-                { month "4" = month "04" = month "apr" = month "Apr" = month "April" = or or or or
-                    { "04" }
-                    { month "5" = month "05" = month "may" = month "May" = or or or
-                        { "05" }
-                        { month "6" = month "06" = month "jun" = month "Jun" = month "June" = or or or or
-                            { "06" }
-                            { month "7" = month "07" = month "jul" = month "Jul" = month "July" = or or or or
-                                { "07" }
-                                { month "8" = month "08" = month "aug" = month "Aug" = month "August" = or or or or
-                                    { "08" }
-                                    { month "9" = month "09" = month "sep" = month "Sep" = month "September" = or or or or
-                                        { "09" }
-                                        { month "10" = month "oct" = month "Oct" = month "October" = or or or
-                                            { "10" }
-                                            { month "11" = month "nov" = month "Nov" = month "November" = or or or
-                                                { "11" }
-                                                { month "12" = month "dec" = month "Dec" = month "December" = or or or
-                                                    { "12" }
-                                                    { "00" }
-                                                  if$
-                                                }
-                                              if$
-                                            }
-                                          if$
-                                        }
-                                      if$
-                                    }
-                                  if$
-                                }
-                              if$
-                            }
-                          if$
-                        }
-                      if$
-                    }
-                  if$
-                }
-              if$
-            }
-          if$
-        }
-      if$
-    }
-  if$
-}
-
 FUNCTION {presort}
 { type$ "book" =
   type$ "inbook" =
@@ -1141,8 +1096,6 @@ FUNCTION {presort}
       if$
     }
   if$
-  sort.format.month
-  *
   "    "
   *
   author field.or.null
